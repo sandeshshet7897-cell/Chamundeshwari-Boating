@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boat Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0b5ed7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .price-box {
+      margin-top: 15px;
+      padding: 10px;
+      background: #e9f2ff;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #198754;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #157347;
+    }
+    .note {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Boat Booking</h1>
+  <p>Book your boat easily & upload Google Pay receipt</p>
+</header>
+
+<div class="container">
+  <form>
+    <label>Customer Name</label>
+    <input type="text" placeholder="Enter your name" required />
+
+    <label>Mobile Number</label>
+    <input type="tel" placeholder="Enter mobile number" required />
+
+    <label>Select Date</label>
+    <input type="date" required />
+
+    <label>Select Boat Type</label>
+    <select id="boatType" onchange="calculatePrice()">
+      <option value="">-- Select Boat --</option>
+      <option value="1000">Speed Boat – ₹1000</option>
+      <option value="1500">Family Boat – ₹1500</option>
+      <option value="2000">Luxury Boat – ₹2000</option>
+    </select>
+
+    <label>Number of Persons</label>
+    <input type="number" id="persons" min="1" value="1" onchange="calculatePrice()" />
+
+    <div class="price-box">
+      Total Amount: ₹<span id="totalAmount">0</span>
+    </div>
+
+    <label>Upload Google Pay Payment Screenshot</label>
+    <input type="file" accept="image/*" required />
+
+    <button type="submit">Submit Booking</button>
+
+    <div class="note">
+      * Please pay the above amount via Google Pay to our number and upload the payment receipt screenshot.
+    </div>
+  </form>
+</div>
+
+<footer>
+  © 2025 Boat Booking Business. All rights reserved.
+</footer>
+
+<script>
+  function calculatePrice() {
+    var boatPrice = document.getElementById('boatType').value;
+    var persons = document.getElementById('persons').value;
+    var total = 0;
+
+    if (boatPrice && persons) {
+      total = boatPrice * persons;
+    }
+
+    document.getElementById('totalAmount').innerText = total;
+  }
+</script>
+
+</body>
+</html>
